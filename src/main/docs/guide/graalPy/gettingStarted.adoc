@@ -55,15 +55,12 @@ recognized by the GraalPy support library.
 [source,python]
 .src/main/resources/org.graalvm.python.vfs/src/dealer.py
 ----
-include::{sourceDir}/test-suite-graalpy/src/test/java/io/micronaut/graal/graalpy/ExampleTest.java[tag=python_module, indent=0]
+include::{sourceDir}/test-suite/src/test/resources/org.graalvm.python.vfs/src/dealer.py[]
 ----
 
-4) Create a Java interface for the Python module
+4) Create an interface for the Python module
 
-[source,java]
-----
-include::{sourceDir}/test-suite-graalpy/src/test/java/io/micronaut/graal/graalpy/DealerService.java[lines=3..-1]
-----
+snippet::io.micronaut.graal.graalpy.docs.DealerService[tags="class"]
 
 <1> Use api:io.micronaut.graal.graalpy.annotations.GraalPyModule[] annotation to map this interface to a Python module.
 The value of the annotation is the name of the Python module that should be used.
@@ -75,10 +72,7 @@ rules.
 5) This library will provide an injectable implementation of the interface
 backed by the Python module.
 
-[source,java]
-----
-include::{sourceDir}/test-suite-graalpy/src/test/java/io/micronaut/graal/graalpy/DocExample.java[lines=3..-1]
-----
+snippet::io.micronaut.graal.graalpy.docs.DocExample[tags="class"]
 
 NOTE: See api:io.micronaut.graal.graalpy.annotations.GraalPyModule[] documentation for more details about
 global state, threading, and limitations.

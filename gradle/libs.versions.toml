@@ -18,6 +18,8 @@
 [versions]
 micronaut = "5.3.2"
 micronaut-serde = "3.2.6"
+micronaut-scala = "1.0.0-M3"
+scala = "3.9.0"
 managed-graalpy = "25.5.5.0.3"
 managed-graalpy-embedding = "25.5.5.0.3"
 
@@ -26,6 +28,9 @@ managed-graalpy-embedding = "25.5.5.0.3"
 micronaut-core = { module = 'io.micronaut:micronaut-core-bom', version.ref = 'micronaut' }
 micronaut-serde-jackson = { module = 'io.micronaut.serde:micronaut-serde-jackson', version.ref = 'micronaut-serde' }
 micronaut-serde-processor = { module = 'io.micronaut.serde:micronaut-serde-processor', version.ref = 'micronaut-serde' }
+micronaut-inject-scala = { module = "io.micronaut.scala:micronaut-inject-scala_3.9.0", version.ref = "micronaut-scala" }
+micronaut-runtime-scala = { module = "io.micronaut.scala:micronaut-runtime-scala", version.ref = "micronaut-scala" }
+scala3-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
 
 managed-graalpy = { module = 'org.graalvm.python:python', version.ref = 'managed-graalpy' }
 managed-graalpy-embedding = { module = 'org.graalvm.python:python-embedding', version.ref = 'managed-graalpy-embedding' }
