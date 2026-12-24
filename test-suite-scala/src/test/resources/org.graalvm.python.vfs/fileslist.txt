@@ -1,3 +1,0 @@
-/org.graalvm.python.vfs/
-/org.graalvm.python.vfs/src/
-/org.graalvm.python.vfs/src/dealer.py

@@ -17,6 +17,13 @@ dependencies {
     testRuntimeOnly(mnTest.junit.platform.launcher)
 }
 
+sourceSets {
+    test {
+        // The Python module of the guide is the same for both languages
+        resources.srcDir("../test-suite/src/test/resources")
+    }
+}
+
 // The compiler plugin runs processors from the compile classpath, so they need their runtime dependencies there, and
 // jars rather than classes directories, because they are found through META-INF/services
 configurations.named("testCompileClasspath") {

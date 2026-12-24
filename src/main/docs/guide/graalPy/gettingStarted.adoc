@@ -69,6 +69,11 @@ The mapping follows the
 https://www.graalvm.org/truffle/javadoc/org/graalvm/polyglot/Value.html#target-type-mapping-heading[polyglot type mapping]
 rules.
 
+[.multi-language-text.lang-scala]
+--
+NOTE: In Scala the https://micronaut-projects.github.io/micronaut-scala/latest/guide/#buildTools[Micronaut Scala] compiler plugin generates the implementation of the trait. Add the plugin that matches your Scala version to the build.
+--
+
 5) This library will provide an injectable implementation of the interface
 backed by the Python module.
 
