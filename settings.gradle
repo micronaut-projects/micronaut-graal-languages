@@ -10,14 +10,16 @@ pluginManagement {
 }
 
 plugins {
-    id 'io.micronaut.build.shared.settings' version '8.3.0'
+    id 'io.micronaut.build.shared.settings' version '8.4.0'
 }
 
 rootProject.name = 'micronaut-graal-languages-parent'
 
 include 'graalpy'
 include 'graal-languages-bom'
+include 'test-suite'
 include 'test-suite-graalpy'
+include 'test-suite-scala'
 
 enableFeaturePreview 'TYPESAFE_PROJECT_ACCESSORS'
 
