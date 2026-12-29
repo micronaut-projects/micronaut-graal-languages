@@ -257,22 +257,33 @@ recognized by the GraalPy support library.</p>
 <div class="title">src/main/resources/org.graalvm.python.vfs/src/dealer.py</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">import random
+
+
 def shuffle(data):
     random.shuffle(data)
     return data</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>4) Create a Java interface for the Python module</p>
+<p>4) Create an interface for the Python module</p>
 </div>
-<div class="listingblock">
+<div class="listingblock multi-language-sample">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">import io.micronaut.graal.graalpy.annotations.GraalPyModule;
 
-@GraalPyModule("dealer")  // (1)
+@GraalPyModule("dealer")  // <b class="conum">(1)</b>
 public interface DealerService {
-    Object[] shuffle(Object[] cards); // (2)
+    Object[] shuffle(Object[] cards); // <b class="conum">(2)</b>
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.graal.graalpy.annotations.GraalPyModule
+
+@GraalPyModule("dealer") // <b class="conum">(1)</b>
+trait DealerService:
+  def shuffle(cards: Array[Any]): Array[Any] // <b class="conum">(2)</b></code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -291,11 +302,27 @@ rules.</td>
 </tr>
 </table>
 </div>
+<div class="openblock multi-language-text lang-scala">
+<div class="content">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In Scala the <a href="https://micronaut-projects.github.io/micronaut-scala/latest/guide/#buildTools">Micronaut Scala</a> compiler plugin generates the implementation of the trait. Add the plugin that matches your Scala version to the build.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
 <div class="paragraph">
 <p>5) This library will provide an injectable implementation of the interface
 backed by the Python module.</p>
 </div>
-<div class="listingblock">
+<div class="listingblock multi-language-sample">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">import io.micronaut.context.annotation.Bean;
 import jakarta.inject.Inject;
@@ -311,6 +338,19 @@ public class DocExample {
         return cards;
     }
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.annotation.Bean
+
+@Bean
+class DocExample(dealerService: DealerService):
+
+  def play(): Array[Any] =
+    val cards = dealerService.shuffle(Array(1, 2, 3))
+    // ...
+    cards</code></pre>
 </div>
 </div>
 <div class="admonitionblock note">
