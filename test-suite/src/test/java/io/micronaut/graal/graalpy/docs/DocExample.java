@@ -1,5 +1,6 @@
-package io.micronaut.graal.graalpy;
+package io.micronaut.graal.graalpy.docs;
 
+// tag::class[]
 import io.micronaut.context.annotation.Bean;
 import jakarta.inject.Inject;
 
@@ -14,3 +15,4 @@ public class DocExample {
         return cards;
     }
 }
+// end::class[]
